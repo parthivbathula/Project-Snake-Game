@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   body {
     background-color: #09090b;
     margin: 0;
     padding: 0;
     overflow: hidden;
+    font-family: var(--font-sans);
   }
 }
 
@@ -45,5 +51,15 @@
   }
   .eq-bar-4 {
     animation: eq-bounce 0.8s ease-in-out infinite 0.1s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .eq-bar-4 {
+    animation: none;
+    height: 60%;
   }
 }

@@ -39,7 +39,7 @@ function Window({
       dragConstraints={constraintsRef}
       onMouseDownCapture={onFocus}
       style={{ top: defaultPosition.y, left: defaultPosition.x, zIndex }}
-      className={`absolute glass flex flex-col rounded-2xl overflow-hidden shadow-2xl backdrop-blur-2xl bg-zinc-950/80 will-change-transform transition-[opacity,border-color,box-shadow] duration-200 ${
+      className={`absolute glass flex flex-col rounded-2xl overflow-hidden shadow-2xl backdrop-blur-2xl bg-zinc-950/80 max-h-[calc(100vh-4.5rem)] max-w-[calc(100vw-1rem)] will-change-transform transition-[opacity,border-color,box-shadow] duration-200 ${
         isActive
           ? 'border border-purple-400/35 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_20px_rgba(168,85,247,0.15)]'
           : 'border border-white/10'
@@ -49,7 +49,7 @@ function Window({
       {/* Title Bar - Drag Handle */}
       <div
         onPointerDown={(e) => dragControls.start(e)}
-        className="h-10 bg-white/5 border-b border-white/10 flex items-center justify-between px-4 cursor-grab active:cursor-grabbing text-white/60 hover:text-white/90 transition-colors touch-none select-none"
+        className="h-10 shrink-0 bg-white/5 border-b border-white/10 flex items-center justify-between px-4 cursor-grab active:cursor-grabbing text-white/60 hover:text-white/90 transition-colors touch-none select-none"
       >
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest font-bold">
           <span
@@ -85,7 +85,7 @@ function Window({
       </div>
 
       {/* Content Area */}
-      <div className="p-2 flex-1">{children}</div>
+      <div className="p-2 flex-1 overflow-y-auto">{children}</div>
     </motion.div>
   );
 }

@@ -39,22 +39,22 @@ const TaskbarClock = memo(function TaskbarClock() {
 function getInitialPositions() {
   const w = typeof window !== 'undefined' ? window.innerWidth : 1280;
   const h = typeof window !== 'undefined' ? window.innerHeight : 768;
-  const snakeW = 620;
+  const snakeW = Math.min(736, w - 24);
   const musicW = 290;
-  const gap = 28;
+  const gap = 24;
   const totalW = snakeW + gap + musicW;
 
   if (w >= totalW + 40) {
     const startX = Math.max(20, Math.round((w - totalW) / 2));
     return {
-      snake: { x: startX, y: Math.max(24, Math.round((h - 56 - 490) / 2)) },
+      snake: { x: startX, y: Math.max(16, Math.round((h - 56 - 530) / 2)) },
       music: { x: startX + snakeW + gap, y: Math.max(24, Math.round((h - 56 - 410) / 2)) },
     };
   }
 
   return {
-    snake: { x: Math.max(16, Math.round((w - snakeW) / 2)), y: 24 },
-    music: { x: Math.max(16, w - musicW - 24), y: Math.max(40, h - 56 - 420) },
+    snake: { x: Math.max(12, Math.round((w - snakeW) / 2)), y: 12 },
+    music: { x: Math.max(12, w - musicW - 16), y: Math.max(36, h - 56 - 420) },
   };
 }
 
@@ -145,7 +145,7 @@ export default function App() {
             onClose={closeSnake}
             constraintsRef={desktopRef}
           >
-            <SnakeGame />
+            <SnakeGame onExit={closeSnake} />
           </Window>
         )}
 
